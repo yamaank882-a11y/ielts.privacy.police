@@ -25,7 +25,7 @@ import {
   Linkedin,
   Facebook
 } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, FC } from 'react';
 
 // --- Components ---
 
@@ -111,7 +111,7 @@ const FeatureCard = ({ icon: Icon, title, description, color }: { icon: any, tit
   </motion.div>
 );
 
-const ScreenshotCard = ({ title, img, color }: { title: string, img: string, color: string }) => (
+const ScreenshotCard: FC<{ title: string, img: string, color: string }> = ({ title, img, color }) => (
   <div className="flex-shrink-0 w-[280px] h-[580px] bg-slate-900 rounded-[48px] p-3 border-[8px] border-slate-800 shadow-2xl relative overflow-hidden group">
     <div className="w-full h-full rounded-[38px] bg-white overflow-hidden relative">
       <img src={img} alt={title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" referrerPolicy="no-referrer" />
@@ -356,12 +356,12 @@ export default function App() {
              <ScreenshotCard 
                key={idx}
                title={
-                 i === 1 ? "Seamless Dashboard" : 
-                 i === 2 ? "Interactive Listening" : 
-                 i === 3 ? "AI Mock Speaking" : 
-                           "Detailed Progress"
+                 i === 1 ? "Progress Tracking" : 
+                 i === 2 ? "Writing Tasks" : 
+                 i === 3 ? "Full Mock Exam" : 
+                           "Reading Comprehension"
                }
-               img={`https://picsum.photos/seed/app${i}/600/1200`}
+              img={`/${i}.png`}
                color={
                  i === 1 ? "from-blue-500" : 
                  i === 2 ? "from-purple-500" : 
